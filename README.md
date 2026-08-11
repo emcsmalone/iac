@@ -36,6 +36,56 @@ Durante a execução, você precisará informar seu IP público para a liberaç�
 ## Como Executar
 
 ### 1. Inicializar o Terraform
-Baixa os provedores e configura o backend S3.
-```bash
+Criando um bucket s3
+
+```
+aws s3api create-bucket --bucket s3-backend-malauala0001
+
+```
+Inicializando o terraform
+```
 terraform init
+```
+### Validação e Formatação
+```
+terraform fmt -check
+terraform validate
+
+Success! The configuration is valid
+
+```
+### Utilizando Workspaces
+DEV
+
+```
+terraform workspace select dev || terraform workspace new dev && terraform apply -var="meu_ip=SEU_IP/32"
+
+```
+PROD
+
+```
+terraform workspace select prod || terraform workspace new prod && terraform apply -var="meu_ip=SEU_IP/32"
+```
+
+### Limpeza da infraestrutura
+
+DEV
+
+´´´terraform workspace select dev 
+terraform destroy -var="meu_ip=SEU_IP/32"
+
+```
+PROD 
+
+```
+terraform workspace select prod 
+```
+terraform destroy -var="meu_ip=SEU_IP/32"
+```
+
+### Deletando S3
+
+```
+aws s3 rb s3://s3-backend-malauala0001 --force
+
+```
