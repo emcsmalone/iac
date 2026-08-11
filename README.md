@@ -89,3 +89,8 @@ terraform destroy -var="meu_ip=SEU_IP/32"
 aws s3 rb s3://s3-backend-malauala0001 --force
 
 ```
+### Deletando o diretorio
+
+```
+rm -rf ~/iac
+```
